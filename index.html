@@ -294,6 +294,20 @@
   }
   .moment-media img:hover { transform: scale(1.04); filter: brightness(1.08); }
   .moment-media img:only-of-type { grid-column: 1 / -1; }   /* a card with one photo uses the full width */
+  /* featured card: spans the row, three photos (one large, two stacked) beside the story */
+  .moment.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .moment.featured .moment-media {
+    aspect-ratio: auto; min-height: 420px; margin: 8px 0 8px 8px;
+    grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr;
+  }
+  .moment.featured .moment-media img:first-of-type { grid-row: 1 / span 2; }
+  .moment.featured .moment-body { padding: 24px 30px 28px; }
+  .moment.featured h3 { font-size: 24px; }
+  .moment-quote { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--cyan); border-radius: 0 12px 12px 0; background: rgba(102,230,224,0.06); }
+  .moment-quote p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.5; }
+  .moment-quote p[lang] { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+  .moment-quote cite { display: block; margin-top: 4px; font-style: normal; font-size: 13px; color: var(--muted); }
+  .moment-quote cite::before { content: "— "; }
   .moment-date {
     position: absolute; z-index: 2; left: 14px; top: 14px; padding: 6px 12px; border-radius: var(--radius-sm);
     font: 600 12px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text);
@@ -552,6 +566,10 @@
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
     .moments { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
     .moment-media { aspect-ratio: 16/11; }
+    .moment.featured { display: flex; }
+    .moment.featured .moment-media { aspect-ratio: 4/3.4; min-height: 0; margin: 8px 8px 0; }
+    .moment.featured .moment-body { padding: 20px 24px 26px; }
+    .moment.featured h3 { font-size: 20px; }
     .nav-inner { position: relative; padding-left: 18px; gap: 12px; }
     .menu-btn { display: block; }
     .brand { margin-right: auto; }
@@ -660,12 +678,12 @@
               <g stroke="rgba(160,175,255,.12)"><path d="M0 40H320M0 80H320M0 120H320M0 160H320M64 0V200M128 0V200M192 0V200M256 0V200"/></g>
               <path d="M10 170 L60 170 L60 150 L90 150 L90 168 L120 168 L120 120 L150 120 L150 160 L180 160 L180 80 L210 80 L210 150 L240 150 L240 36 L310 36" fill="none" stroke="url(#g0)" stroke-width="3" stroke-linejoin="round"/>
               <text x="14" y="190" fill="#949CC0" font-family="sans-serif" font-size="11">10 V</text>
-              <text x="266" y="28" fill="#E9ECFA" font-family="sans-serif" font-size="12" font-weight="bold">344 V</text>
+              <text x="266" y="28" fill="#E9ECFA" font-family="sans-serif" font-size="12" font-weight="bold">340 V</text>
             </svg>
           </div>
           <div class="card-body">
             <h3>Quadratic-boost DC-DC converter</h3>
-            <p>Research internship at NIT Calicut. A Quasi-Z-Source network with voltage-lift capacitors hits 34.4× gain at 70% duty — about 10× a conventional boost.</p>
+            <p>Research internship at NIT Calicut. A Quasi-Z-Source network with voltage-lift capacitors steps 10 V up to 340 V (34× gain) at 70% duty with over 91.5% efficiency — about 10× a conventional boost.</p>
             <ul class="tags"><li>MATLAB/Simulink</li><li>LTspice</li><li>Power electronics</li></ul>
             <a class="card-link" href="mailto:hemanthakumar2706@gmail.com?subject=Request%3A%20quadratic-boost%20converter%20report&amp;body=Hi%20Hemanthakumar%2C%0A%0AI%27d%20like%20to%20read%20your%20report%20on%20the%20quadratic-boost%20DC-DC%20converter%20(NIT%20Calicut).%0A%0A">Request the report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h12v8H2zM2 4l6 5 6-5"/></svg></a>
           </div>
@@ -826,8 +844,35 @@
   <section id="journey">
     <div class="wrap">
       <h2>Beyond the classroom</h2>
-      <p class="lede">Where the work happened: a research internship at NIT Calicut, a study tour in Taiwan that took me inside Foxconn, and a Tier-1 automotive plant floor at Forvia. Tap any photo to see it full size.</p>
+      <p class="lede">Where the work happened: pitching my research at Green Futures 2026, a research internship at NIT Calicut, a study tour in Taiwan that took me inside Foxconn, and a Tier-1 automotive plant floor at Forvia. Tap any photo to see it full size.</p>
       <div class="moments">
+        <article class="moment featured">
+          <div class="moment-media">
+            <img class="zoomable" src="photos/green-futures-pitch.jpg" width="2000" height="1333" loading="lazy" decoding="async" style="object-position: 56% 40%"
+                 alt="Hemanthakumar pitching with a microphone in front of the Shiv Nadar University and Green Futures screen" />
+            <img class="zoomable" src="photos/green-futures-stage.jpg" width="2000" height="1333" loading="lazy" decoding="async" style="object-position: 48% 45%"
+                 alt="Hemanthakumar speaking on stage at Green Futures 2026 with the other elevator-pitch presenters behind him" />
+            <img class="zoomable" src="photos/green-futures-speaking.jpg" width="2000" height="1519" loading="lazy" decoding="async" style="object-position: 35% 40%"
+                 alt="Hemanthakumar presenting his converter research at the Ideas in Action elevator pitch session" />
+            <span class="moment-date">Nov 2026</span>
+            <span class="moment-ribbon">Pitch</span>
+          </div>
+          <div class="moment-body">
+            <p class="moment-org">Shiv Nadar University · Delhi-NCR</p>
+            <h3>Green Futures 2026: Ideas in Action elevator pitch</h3>
+            <p class="moment-result"><span>Selected to present</span>Talent Transition: Preparing Graduates for India's Green Economy</p>
+            <blockquote class="moment-quote">
+              <p lang="ta">“வரைபடத்தை வைத்து தண்ணீரை இறைக்க முடியாது. நிஜத்தில் செய்.”</p>
+              <p>“Graphs don't pump water. Make it real.” <cite>My grandfather, a farmer</cite></p>
+            </blockquote>
+            <p>I pitched my research internship project: an enhanced-gain quadratic-boost DC-DC converter, a transformerless topology that steps low solar PV voltages up to the high DC levels that farm loads such as water pumps need. In LTspice it takes 10 V to 340 V with over 91.5% efficiency, and with no transformer it cuts cost, size and complexity for small-scale farmers.</p>
+            <p>It was my first public speech, in front of industry leaders, policy experts and faculty, followed by conversations with Juniper Green Energy and NRDC India about renewable energy integration and power electronics.</p>
+            <div class="card-links">
+              <a class="card-link" href="#p-qbc">See the converter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+              <a class="card-link" href="https://www.linkedin.com/posts/hemanthakumar-hanumandhan_greenfutures2026-renewableenergy-powerelectronics-ugcPost-7532082607610757120-6oMq/" target="_blank" rel="noopener">Read the LinkedIn post <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+            </div>
+          </div>
+        </article>
         <article class="moment">
           <div class="moment-media">
             <img class="zoomable" src="photos/nit-calicut-campus.jpg" width="960" height="1280" loading="lazy" decoding="async" style="object-position: 50% 40%"
@@ -838,7 +883,7 @@
           <div class="moment-body">
             <p class="moment-org">National Institute of Technology · Calicut</p>
             <h3>Research internship: renewable energy integration</h3>
-            <p class="moment-result"><span>34.4× voltage gain</span>10 V to 344 V at 70% duty</p>
+            <p class="moment-result"><span>34× voltage gain</span>10 V to 340 V · over 91.5% efficiency</p>
             <p>Designed a quadratic-boost DC-DC converter with a Quasi-Z-Source network and voltage-lift capacitors: derived its steady-state gain, ripple and device stress, sized L and C, and validated it in MATLAB/Simulink and LTspice. About 10× a conventional boost at the same duty.</p>
             <div class="card-links"><a class="card-link" href="#p-qbc">See the converter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M6 4h6v6"/></svg></a></div>
           </div>
@@ -913,7 +958,7 @@
           <details class="comp">
             <summary><span class="comp-title">Renewable energy integration</span><span class="comp-plus" aria-hidden="true"></span></summary>
             <div class="comp-body">
-              <p>Stepping low PV-level voltages up to DC-bus levels efficiently. My converter design reached 10 V to 344 V at 70% duty cycle, around 10× a conventional boost at the same duty, which suits interfacing solar and other low-voltage sources to grid-tied systems.</p>
+              <p>Stepping low PV-level voltages up to DC-bus levels efficiently. My converter design reached 10 V to 340 V at 70% duty cycle, around 10× a conventional boost at the same duty, which suits interfacing solar and other low-voltage sources to grid-tied systems.</p>
               <ul class="tags"><li>Solar PV interfacing</li><li>High step-up gain</li><li>DC bus design</li></ul>
             </div>
           </details>
@@ -1079,7 +1124,7 @@
       tools: [
         { t: "MATLAB/Simulink", tile: "MATLAB/Simulink", at: ["qbc", "nit", "tryn"], note: "Modelled the quadratic-boost converter at NIT Calicut; simulating phased-array antennas for SATCOM beam steering at Tryneutera." },
         { t: "LTspice", tile: "LTspice", at: ["qbc"], note: "Circuit-level simulation of converter switching behaviour and device stress." },
-        { t: "DC-DC converter design", tile: "DC-DC design", at: ["qbc", "nit"], note: "Steady-state gain, ripple and device-stress analysis, then L and C sizing: 10 V to 344 V at 70% duty." },
+        { t: "DC-DC converter design", tile: "DC-DC design", at: ["qbc", "nit"], note: "Steady-state gain, ripple and device-stress analysis, then L and C sizing: 10 V to 340 V at 70% duty, over 91.5% efficiency." },
         { t: "Digital logic · K-maps", tile: "Digital logic", at: ["logic"], note: "Code converters, multiplexers, a water-level controller and an electronic lock from basic gates." }
       ] },
     { n: 2, name: "Microcontrollers & firmware", short: "Firmware", c: "#A08BFF",
@@ -1797,7 +1842,7 @@ function initBoard(renderer) {
     c.fan = { ...c, h: 0.14, pinLen: 0.1, inset: 2.2 };
   }
 
-  // Power stage: your quadratic-boost converter, 10 V in, 344 V out
+  // Power stage: your quadratic-boost converter, 10 V in, 340 V out
   const PZ = { x: -9, z: -77 };
   {
     const zx = PZ.x, zz = PZ.z;
@@ -1849,9 +1894,9 @@ function initBoard(renderer) {
     boxPart(-2.6, 4.2, 1.8, 0.55, 1.0, [["D1", 0.3, 700, 0.5]], "D1", MAT.mold);
     boxAt(pinMats, zx - 3.25, 0.34, zz + 4.2, 0.18, 0.04, 1.0);                   // cathode band
     outline(zx - 10, zz - 8.5, zx + 10, zz + 8.5);
-    silk("QUADRATIC BOOST · 10 V → 344 V · 34.4× GAIN", zx - 9.6, zz - 9.4, 0.62, 0.55);
+    silk("QUADRATIC BOOST · 10 V → 340 V · 34× GAIN", zx - 9.6, zz - 9.4, 0.62, 0.55);
     silk("VIN 10V", zx - 9.4, zz - 7.8, 0.5, 0.45);
-    silk("VOUT 344V", zx + 6.4, zz + 7.9, 0.5, 0.45);
+    silk("VOUT 340V", zx + 6.4, zz + 7.9, 0.5, 0.45);
   }
   U.uPour.value[0].set(13, -15, 7.5, 7.5);                                        // ground pour around U1
   U.uPour.value[2].set(-13, -100, 5.5, 5.5);                                      // and around the motor driver
